@@ -8,7 +8,12 @@
 - Keyboard (WASD / arrow keys) and touch movement controls.
 - Walking and faster scooter travel modes.
 - Food destination search and road route geometry through the public OSRM demo service.
-- Discovery rewards and a simple level counter.
+- 15 Nadiad discovery destinations: food stops, Santram Mandir, railway station, markets, College Road and Piplag Chokdi (exact pins should be checked).
+- Discovery rewards, coins, levels and explorer mission progress.
+- Automatic local save of coins, discoveries, player position and travel distance.
+- Simulated ambient road traffic and a moving pedestrian marker on an OSRM road route.
+- Optional night visual mode and reward sound effects.
+- Installable PWA manifest, custom icon and service-worker cache.
 - GPS locate button (requires HTTPS and user permission).
 - Responsive mobile HUD and updated service-worker cache.
 
@@ -22,6 +27,8 @@ This project is a static web app. Publish the repository root through GitHub Pag
 - Food stops → Go creates a road route; press ▲ to travel along the route to the destination.
 - My location uses the device's GPS permission.
 - 3D view toggles the map pitch.
+- Night mode darkens the city view; Missions shows your saved progress.
+- Sound toggles short reward chimes. Progress is stored locally in the browser.
 
 ## External data and attribution
 - Map display: OpenFreeMap / OpenStreetMap contributors. Keep visible map attribution.
@@ -32,7 +39,7 @@ This project is a static web app. Publish the repository root through GitHub Pag
 - Food businesses are candidate destinations from public listings. Confirm names, exact locations, operating status and permission with each business before a public commercial launch.
 
 ## Important scope and limitations
-This is an open-world-style city exploration prototype, not a photorealistic GTA-scale game. The map uses real Nadiad geography and 3D building shapes where map data exists. The player now uses a rigged, textured sample 3D human with its available animation; the scooter is a procedural 3D vehicle. Scooter mode is still faster route movement, not a full vehicle physics simulation. Route movement follows returned road geometry, but free-roam movement is not yet constrained to roads. There are not yet simulated traffic systems, independent pedestrian AI, collisions, interiors, or complete 3D landmark reconstructions. External model and map services require internet access.
+This is an open-world-style city exploration prototype, not a photorealistic GTA-scale game. The map uses real Nadiad geography and 3D building shapes where map data exists. The player now uses a rigged, textured sample 3D human with its available animation; the scooter is a procedural 3D vehicle. Scooter mode is still faster route movement, not a full vehicle physics simulation. Route movement follows returned road geometry, but free-roam movement is not yet constrained to roads. Ambient traffic and a walking marker are simple simulated route animations, not real traffic or intelligent pedestrian AI. There is no full vehicle physics, collision system, interiors, multiplayer, or complete 3D landmark reconstruction. External model and map services require internet access.
 
 ## Next production milestones
 1. Replace the sample character with a locally hosted, commercially cleared Indian city-explorer avatar and add richer walk/idle/ride animations.
