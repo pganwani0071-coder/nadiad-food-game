@@ -1,10 +1,14 @@
 {
-  "name": "Nadiad Food Explorer",
-  "short_name": "Food Explorer",
+  "name": "Nadiad City Explorer — Open World",
+  "short_name": "Nadiad Explorer",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#101b18",
-  "theme_color": "#172b25",
-  "description": "Explore Nadiad, visit local food stops and collect tasting rewards.",
-  "icons": []
+  "orientation": "landscape",
+  "background_color": "#101820",
+  "theme_color": "#101820",
+  "description": "Explore Nadiad, ride a scooter, discover local food stops and collect rewards.",
+  "icons": [
+    {"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  ]
 }
