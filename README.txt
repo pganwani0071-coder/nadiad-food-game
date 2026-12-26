@@ -4,7 +4,8 @@
 - Full-screen MapLibre city map centered on Nadiad, Gujarat.
 - OpenFreeMap Liberty style with 3D building extrusions where the style's building source data is available.
 - Third-person follow camera with a textured, animated 3D human character loaded as a GLB model (with a procedural 3D fallback if the model host is unavailable).
-- A procedural 3D scooter with wheels, bodywork, seat, mirrors and headlamp; scooter mode changes the visible 3D scene.
+- A procedural 3D scooter with wheels, bodywork, seat, mirrors and headlamp.
+- Low-poly 3D pedestrians and moving cars/scooters in the character scene for ambient city life.
 - Keyboard (WASD / arrow keys) and touch movement controls.
 - Walking and faster scooter travel modes.
 - Food destination search and road route geometry through the public OSRM demo service.
@@ -12,7 +13,7 @@
 - Discovery rewards, coins, levels and explorer mission progress.
 - Automatic local save of coins, discoveries, player position and travel distance.
 - Simulated ambient road traffic and a moving pedestrian marker on an OSRM road route.
-- Optional night visual mode and reward sound effects.
+- Optional night visual mode, reward sound effects, pause and fullscreen controls.
 - Installable PWA manifest, custom icon and service-worker cache.
 - GPS locate button (requires HTTPS and user permission).
 - Responsive mobile HUD and updated service-worker cache.
@@ -27,6 +28,7 @@ This project is a static web app. Publish the repository root through GitHub Pag
 - Food stops → Go creates a road route; press ▲ to travel along the route to the destination.
 - My location uses the device's GPS permission.
 - 3D view toggles the map pitch.
+- Pause stops player movement; fullscreen expands the game view.
 - Night mode darkens the city view; Missions shows your saved progress.
 - Sound toggles short reward chimes. Progress is stored locally in the browser.
 
