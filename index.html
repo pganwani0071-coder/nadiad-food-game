@@ -144,7 +144,7 @@ $('locateBtn').onclick=()=>{routeCoords=[];routeCum=[];routeStop=null;if(!naviga
 window.NadiadGame={getState:()=>({coins,visited:[...visited],player:player.slice(),mode,totalDistance,level:1+Math.floor(visited.size/3)}),getMap:()=>map,toast,save:saveGame,addCoins:(n)=>{coins+=n;stats()},reset:()=>{coins=0;visited.clear();player=START.slice();totalDistance=0;saveGame();stats();renderStops();if(map)map.flyTo({center:START,zoom:16.3,pitch:60});toast('New game started')}};renderStops();stats();init();requestAnimationFrame(tick);
 })();
 </script>
-<script src="./game-enhancements.js?v=3"></script>
+<script src="./game-enhancements.js?v=4"></script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(e=>console.warn("Service worker unavailable",e)));}</script>
 </body>
 </html>
