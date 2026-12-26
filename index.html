@@ -2,123 +2,109 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#172b25">
-<title>Nadiad Food Explorer</title>
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#101820">
+<title>Nadiad Open World — City Explorer</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
 <style>
-:root{--bg:#101b18;--panel:#1a2924;--panel2:#243730;--cream:#fff5df;--muted:#b9c8be;--gold:#ffc45c;--green:#8bd3a6;--line:#34483f}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--cream);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-header{padding:14px 16px;background:#172b25;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}
-.brand{font-weight:900;font-size:19px;letter-spacing:.2px}.sub{font-size:11px;color:var(--muted)}.stats{display:flex;gap:8px}.pill{background:#2b4037;border:1px solid #496052;padding:7px 10px;border-radius:20px;font-size:12px;font-weight:800}
-main{max-width:1100px;margin:auto;padding:12px;display:grid;grid-template-columns:1.1fr .9fr;gap:12px}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:17px;overflow:hidden}.panelhead{padding:12px 14px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}h2{font-size:15px;margin:0}.muted{color:var(--muted);font-size:12px}
-#map{height:360px;width:100%;background:#dce8d6}.mapnote{padding:9px 12px;font-size:11px;color:var(--muted)}
-#gamewrap{position:relative;height:360px;background:linear-gradient(#9bd2e2 0%,#d5e8dc 58%,#78966f 58%,#4d7054 100%);overflow:hidden}
-#game{width:100%;height:100%;display:block;touch-action:none}
-.overlay{position:absolute;left:10px;top:10px;background:#14241ddd;padding:7px 10px;border-radius:10px;font-size:11px}
-.controls{position:absolute;bottom:12px;left:12px;display:flex;gap:7px}.controls button{width:44px;height:44px;border-radius:13px;border:1px solid #ffffff55;background:#15271ddd;color:white;font-size:18px}
-.actionbar{display:flex;gap:8px;padding:10px;flex-wrap:wrap}.btn{border:0;border-radius:12px;background:var(--gold);color:#32220a;font-weight:900;padding:11px 14px;cursor:pointer}.btn.secondary{background:#30463b;color:var(--cream);border:1px solid #50665a}.btn:disabled{opacity:.45}
-.locations{display:grid;gap:8px;padding:10px}.place{display:flex;align-items:center;gap:10px;background:var(--panel2);padding:10px;border-radius:13px;border:1px solid #40564a}.emoji{font-size:25px;width:36px;text-align:center}.placeinfo{flex:1;min-width:0}.placeinfo b{font-size:13px;display:block}.placeinfo small{font-size:11px;color:var(--muted);display:block}.place button{padding:8px 10px;border-radius:10px;border:0;background:#8bd3a6;color:#11271c;font-weight:900}
-.foodmodal{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;padding:18px;z-index:1000}.foodcard{max-width:360px;width:100%;background:#1b2b25;border:1px solid #607767;border-radius:20px;padding:20px;text-align:center;box-shadow:0 20px 60px #0009}.foodbig{font-size:66px}.foodcard h2{font-size:21px;margin:8px}.foodcard p{color:var(--muted);font-size:13px;line-height:1.5}
-.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#f7c35e;color:#2d210e;padding:11px 16px;border-radius:30px;font-weight:900;font-size:13px;display:none;z-index:1200;max-width:90%;text-align:center}
-footer{text-align:center;color:var(--muted);font-size:10px;padding:4px 12px 18px}
-.leaflet-popup-content-wrapper{border-radius:12px}.leaflet-popup-content{font-family:system-ui;font-size:12px}
-@media(max-width:760px){main{display:flex;flex-direction:column;padding:9px}.panelhead{padding:10px 12px}#map,#gamewrap{height:290px}.brand{font-size:16px}.stats{gap:4px}.pill{font-size:10px;padding:6px 8px}}
+:root{--bg:#101820;--panel:#15232ddd;--line:#ffffff25;--gold:#ffc76b;--mint:#8de0b0;--white:#f8f5ee}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--white);font-family:Inter,system-ui,Arial,sans-serif}
+#map{position:absolute;inset:0;background:#b9d0d0}
+.maplibregl-ctrl-attrib{font-size:9px!important}
+.topbar{position:absolute;z-index:5;top:env(safe-area-inset-top,10px);left:12px;right:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;pointer-events:none}
+.brand,.stats,.hud,.bottompanel,.righttools{pointer-events:auto}
+.brand{background:#101820dc;border:1px solid var(--line);border-radius:16px;padding:10px 13px;backdrop-filter:blur(12px);box-shadow:0 8px 30px #0004}
+.brand b{display:block;font-size:13px;letter-spacing:.08em}.brand small{color:#b8c7c7;font-size:10px}
+.stats{display:flex;gap:6px}.stat{background:#101820e8;border:1px solid var(--line);border-radius:13px;padding:9px 11px;font-size:12px;font-weight:800;backdrop-filter:blur(10px)}
+.hud{position:absolute;z-index:4;left:12px;top:82px;background:#101820d9;border:1px solid var(--line);border-radius:14px;padding:9px 12px;backdrop-filter:blur(12px);font-size:11px;line-height:1.5;max-width:190px}
+.hud strong{color:var(--gold);font-size:12px}
+.player{width:48px;height:76px;position:relative;filter:drop-shadow(0 5px 5px #0008);transform:translateY(-10px)}
+.player .shadow{position:absolute;width:35px;height:11px;background:#0005;border-radius:50%;bottom:1px;left:7px}
+.player .head{position:absolute;left:16px;top:1px;width:16px;height:18px;border-radius:50%;background:linear-gradient(110deg,#b87950,#e0a579);border:1px solid #693e2b}
+.player .hair{position:absolute;left:15px;top:0;width:18px;height:8px;border-radius:10px 10px 3px 3px;background:#211d1a;z-index:2}
+.player .torso{position:absolute;left:11px;top:19px;width:26px;height:28px;border-radius:8px 8px 5px 5px;background:linear-gradient(90deg,#164f85,#3289c2);border:1px solid #c6e6ff55}
+.player .arm{position:absolute;top:21px;width:7px;height:24px;border-radius:6px;background:#c98b62;transform-origin:top}
+.player .arm.l{left:7px;transform:rotate(13deg)}.player .arm.r{right:7px;transform:rotate(-13deg)}
+.player .leg{position:absolute;top:44px;width:9px;height:23px;border-radius:5px;background:#242c35;transform-origin:top}
+.player .leg.l{left:15px}.player .leg.r{right:14px}
+.player.walking .leg.l{animation:step .34s infinite alternate}.player.walking .leg.r{animation:step .34s infinite alternate-reverse}
+.player.walking .arm.l{animation:arms .34s infinite alternate}.player.walking .arm.r{animation:arms .34s infinite alternate-reverse}
+.player.scooter{transform:translateY(-2px) scale(.9)}.player.scooter:after{content:'🛵';position:absolute;font-size:38px;left:4px;top:34px;z-index:4}
+@keyframes step{to{transform:rotate(24deg)}}@keyframes arms{to{transform:rotate(-22deg)}}
+.centerhint{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none}
+.righttools{position:absolute;z-index:5;right:12px;top:82px;display:grid;gap:8px}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);color:var(--white);background:#101820e8;border-radius:13px;padding:10px 12px;font-weight:750;backdrop-filter:blur(10px)}
+button.primary{background:var(--gold);color:#30210e;border-color:#ffe1a4}
+button.active{outline:2px solid var(--mint)}
+.bottompanel{position:absolute;z-index:5;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;align-items:end;justify-content:space-between;gap:10px;pointer-events:none}
+.mission{pointer-events:auto;background:#101820e8;border:1px solid var(--line);border-radius:16px;padding:10px 13px;backdrop-filter:blur(12px);max-width:min(62%,330px)}
+.mission b{display:block;color:var(--gold);font-size:11px}.mission span{font-size:11px;color:#d3dddd}
+.controls{pointer-events:auto;display:grid;grid-template-columns:repeat(3,48px);grid-template-rows:repeat(2,48px);gap:5px}
+.controls button{padding:0;font-size:20px;background:#101820e8;touch-action:none;user-select:none}
+.controls .up{grid-column:2;grid-row:1}.controls .left{grid-column:1;grid-row:2}.controls .down{grid-column:2;grid-row:2}.controls .right{grid-column:3;grid-row:2}
+.drawer{position:absolute;z-index:10;right:12px;top:140px;bottom:130px;width:min(340px,calc(100vw - 24px));background:#101820f5;border:1px solid var(--line);border-radius:18px;backdrop-filter:blur(18px);padding:14px;overflow:auto;transform:translateX(calc(100% + 20px));transition:transform .25s}
+.drawer.open{transform:translateX(0)}.drawer h2{font-size:15px;margin:0 0 5px}.drawer p{font-size:11px;color:#b8c7c7;line-height:1.5}
+.place{display:flex;align-items:center;gap:10px;padding:10px;margin:8px 0;background:#ffffff0b;border:1px solid var(--line);border-radius:13px}
+.place .emoji{font-size:25px}.place .info{flex:1;min-width:0}.place b{font-size:12px;display:block}.place small{font-size:10px;color:#b8c7c7;display:block}
+.toast{position:absolute;z-index:20;left:50%;bottom:120px;transform:translateX(-50%);background:var(--gold);color:#30210e;padding:10px 15px;border-radius:20px;font-size:12px;font-weight:850;display:none;white-space:nowrap;max-width:90%;overflow:hidden;text-overflow:ellipsis}
+.loading{position:absolute;z-index:30;inset:0;background:#101820;display:grid;place-items:center;text-align:center;padding:25px}.loading b{font-size:18px}.loading small{display:block;color:#aabbbb;margin-top:8px;max-width:300px;line-height:1.5}
+@media(max-width:620px){.brand{padding:8px 10px}.brand b{font-size:11px}.stat{padding:8px;font-size:10px}.hud{top:75px;max-width:145px}.righttools{top:75px}.righttools button{padding:9px;font-size:11px}.bottompanel{align-items:end}.mission{max-width:54%;padding:9px}.controls{grid-template-columns:repeat(3,43px);grid-template-rows:repeat(2,43px)}}
 </style>
 </head>
 <body>
-<header><div><div class="brand">🍲 NADIAD FOOD EXPLORER</div><div class="sub">Explore the city • Ride • Taste • Collect</div></div><div class="stats"><div class="pill">🪙 <span id="coins">0</span></div><div class="pill">⭐ LV <span id="level">1</span></div></div></header>
-<main>
-<section class="panel">
- <div class="panelhead"><div><h2>🗺️ Real Nadiad city map</h2><div class="muted">OpenStreetMap • discover nearby food stops</div></div><span class="pill" id="mapstatus">Loading map…</span></div>
- <div id="map"></div><div class="mapnote">Map roads and streets are supplied by OpenStreetMap. Shop pins are placed using address search; confirm exact entrances before publishing a final city map.</div>
-</section>
-<section class="panel">
- <div class="panelhead"><div><h2>🎮 Third-person adventure</h2><div class="muted">Move your explorer around a 3D street scene</div></div><span class="pill" id="vehicle">🚶 Walking</span></div>
- <div id="gamewrap"><canvas id="game"></canvas><div class="overlay" id="sceneLabel">Nadiad • City Square</div><div class="controls"><button id="left">◀</button><button id="forward">▲</button><button id="back">▼</button><button id="right">▶</button></div></div>
- <div class="actionbar"><button class="btn secondary" id="vehicleBtn">🛵 Switch to scooter</button><button class="btn secondary" id="mapBtn">📍 Locate me</button><button class="btn" id="visitBtn" disabled>Visit selected shop</button></div>
-</section>
-<section class="panel">
- <div class="panelhead"><div><h2>🍴 Food discoveries</h2><div class="muted">Real Nadiad businesses • choose a destination</div></div><span class="pill" id="discoveries">0 / 8</span></div>
- <div class="locations" id="locations"></div>
-</section>
-<section class="panel">
- <div class="panelhead"><div><h2>🏆 Explorer missions</h2><div class="muted">Complete visits to earn rewards</div></div></div>
- <div style="padding:14px;font-size:13px;line-height:1.7">
-  <div>🎯 <b>First Bite:</b> visit any food stop (+50 coins)</div>
-  <div>🧭 <b>City Taster:</b> discover 3 different shops (+100 coins)</div>
-  <div>🍘 <b>Nadiad Special:</b> try local chavanu or bhusu (+75 coins)</div>
-  <div style="margin-top:8px;color:#b9c8be;font-size:11px">This is a free prototype. Food tasting and rewards are game simulations, not real orders or purchases.</div>
+<div id="map"></div>
+<div class="loading" id="loading"><div><b>🌆 Building Nadiad city</b><small>Loading real streets and 3D building data. A stable internet connection is required.</small></div></div>
+<div class="topbar">
+ <div class="brand"><b>🌆 NADIAD OPEN WORLD</b><small>City explorer • walk • ride • discover</small></div>
+ <div class="stats"><div class="stat">🪙 <span id="coins">0</span></div><div class="stat">⭐ LV <span id="level">1</span></div></div>
+</div>
+<div class="hud"><strong id="area">Nadiad, Gujarat</strong><br><span id="mode">🚶 Walking</span><br><span id="coords">22.6910, 72.8630</span></div>
+<div class="centerhint"><div class="player" id="player"><div class="shadow"></div><div class="hair"></div><div class="head"></div><div class="torso"></div><div class="arm l"></div><div class="arm r"></div><div class="leg l"></div><div class="leg r"></div></div></div>
+<div class="righttools">
+ <button id="placesBtn">🍲 Food stops</button><button id="vehicleBtn">🛵 Scooter</button><button id="locateBtn">📍 My location</button><button id="tiltBtn">🏙️ 3D view</button>
+</div>
+<div class="bottompanel">
+ <div class="mission"><b id="missionTitle">FIRST EXPLORATION</b><span id="missionText">Explore the streets of Nadiad. Discover food stops to earn coins.</span></div>
+ <div class="controls">
+  <button class="up" data-move="forward">▲</button><button class="left" data-move="left">◀</button><button class="down" data-move="back">▼</button><button class="right" data-move="right">▶</button>
  </div>
-</section>
-</main>
-<footer>Prototype v1.0 • Free launch • Requires internet for map tiles and 3D libraries • Install from Chrome menu → Add to Home screen</footer>
-<div class="foodmodal" id="foodmodal"><div class="foodcard"><div class="foodbig" id="foodemoji">🥟</div><h2 id="foodtitle">Food discovery!</h2><p id="fooddesc"></p><button class="btn" id="eatBtn">😋 Eat & collect reward</button><button class="btn secondary" id="closeModal" style="margin-left:6px">Later</button></div></div>
+</div>
+<div class="drawer" id="drawer"><h2>🍲 Nadiad food discoveries</h2><p>Select a destination to search for it on the real city map. Shop pins should be verified before public launch.</p><div id="places"></div><button id="closeDrawer" style="width:100%">Close</button></div>
 <div class="toast" id="toast"></div>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script>
-const places=[
-{id:'bihari',name:'Bihari Samosa Center',food:'Ghantawala / Bihari samosa',emoji:'🥟',address:'Santram Mandir Road, near Manek Chowk, opposite Krishna Hospital, Nadiad, Gujarat 387001',search:'Bihari Samosa Center, Santram Mandir Road, Nadiad, Gujarat',reward:50,detail:'Try the famous local-style Bihari samosa. The shop listing and address are verified from current directory/map records.'},
-{id:'sukhadia',name:'Sukhadia Garbaddas Bapuji',food:'Nadiadi bhusu / chavanu',emoji:'🥨',address:'Amdavadi Bazaar, near BAPS Swaminarayan Temple, Junaraopura, Nadiad, Gujarat 387001',search:'Sukhadia Garbaddas Bapuji, Amdavadi Bazaar, Nadiad, Gujarat',reward:75,detail:'Discover Nadiad-style chavanu and bhusu at this established local farsan and sweets shop.'},
-{id:'yamuna',name:'Shree Yamuna Farsan Mart',food:'Gujarati farsan',emoji:'🍘',address:'Santram Road, near Globe Cinema, College Road, Nadiad, Gujarat 387001',search:'Shree Yamuna Farsan Mart, Santram Road, Nadiad, Gujarat',reward:45,detail:'A local snack and breakfast stop for Gujarati farsan and takeaway snacks.'},
-{id:'tulips',name:'Tulips Woodlands Restaurant',food:'Masala dosa / South Indian',emoji:'🥞',address:'College Road, beside AJS Honda, opposite Kheta Lake, Nadiad, Gujarat 387001',search:'Tulips Woodlands Restaurant, College Road, Nadiad, Gujarat',reward:60,detail:'A multi-cuisine restaurant; masala dosa and idli-vada are mentioned in diner reviews.'},
-{id:'patel',name:'Patel PaniPuri',food:'Pani puri / chaat',emoji:'🥙',address:'Akshar Apartment, College Road, Akshar Township, Nadiad, Gujarat 387003',search:'Patel PaniPuri, College Road, Nadiad, Gujarat',reward:50,detail:'A popular College Road chaat stop. Try a pani puri tasting challenge.'},
-{id:'maha',name:'Shree Mahakali Bhajiya Center',food:'Gujarati bhajiya',emoji:'🍟',address:'Near Piplag Chokdi, Piplag, Nadiad, Gujarat 387370',search:'Shree Mahakali Bhajiya Center, Piplag, Nadiad, Gujarat',reward:50,detail:'A Piplag-side snack stop listed for bhajiya and quick Gujarati snacks.'},
-{id:'dilip',name:'Dilipbhai Gughravada',food:'Jamnagar vada',emoji:'🧆',address:'Near Vaniyavad, College Road, SH 89, Nadiad, Gujarat 387003',search:'Dilipbhai Gughravada Jamnagar Vada, Nadiad, Gujarat',reward:55,detail:'A local snack listing associated with Jamnagar vada near Vaniyavad.'},
-{id:'dev',name:'Shree Devnarayan Ice Cream',food:'Ice cream / thick shake',emoji:'🍨',address:'SH 61, near Vaniyavad Road, opposite BAPS Premvati, Akshar Township, Nadiad, Gujarat 387003',search:'Shree Devnarayan Ice Cream, Nadiad, Gujarat',reward:40,detail:'A popular local dessert stop for ice cream, shakes, falooda and more.'}
-];
-let selected=null,coins=0,visited=new Set(),playerPos=0,vehicle='walk',moving={};
+(()=>{
 const $=id=>document.getElementById(id);
-function toast(s){$('toast').textContent=s;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2600)}
-function updateStats(){$('coins').textContent=coins;$('discoveries').textContent=visited.size+' / '+places.length;$('level').textContent=1+Math.floor(visited.size/3)}
-function renderPlaces(){ $('locations').innerHTML=''; places.forEach(p=>{let d=document.createElement('div');d.className='place';d.innerHTML=`<div class="emoji">${p.emoji}</div><div class="placeinfo"><b>${p.name}</b><small>${p.food}${visited.has(p.id)?' • ✅ Discovered':''}</small></div><button>${selected?.id===p.id?'Selected':'Explore'}</button>`;d.querySelector('button').onclick=()=>selectPlace(p);$('locations').appendChild(d)})}
-const map=L.map('map').setView([22.691,72.863],14);
-L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(map);
-L.marker([22.691,72.863]).addTo(map).bindPopup('<b>Nadiad</b><br>Start exploring the city!');
-let markers={};
-async function geocode(p){
- try{let u='https://nominatim.openstreetmap.org/search?format=json&limit=1&q='+encodeURIComponent(p.search);let r=await fetch(u,{headers:{'Accept-Language':'en'}});let j=await r.json();if(j&&j[0])return [+j[0].lat,+j[0].lon]}catch(e){}
- return null;
-}
-async function loadPins(){
- $('mapstatus').textContent='Finding shops…';
- for(const p of places){let ll=await geocode(p);if(ll){p.lat=ll[0];p.lon=ll[1];markers[p.id]=L.marker(ll).addTo(map).bindPopup(`<b>${p.name}</b><br>${p.food}<br><button onclick="window.pickPlace('${p.id}')">Select destination</button>`)}}
- $('mapstatus').textContent=Object.keys(markers).length+' shop pins'; if(Object.keys(markers).length) {let group=L.featureGroup(Object.values(markers));map.fitBounds(group.getBounds().pad(.18))}
-}
-window.pickPlace=id=>{let p=places.find(x=>x.id===id);if(p)selectPlace(p)};
-function selectPlace(p){selected=p;renderPlaces();$('visitBtn').disabled=false;$('sceneLabel').textContent='Destination: '+p.name;if(p.lat){map.setView([p.lat,p.lon],16);markers[p.id]?.openPopup()}toast('Destination selected: '+p.name)}
-$('visitBtn').onclick=()=>{if(!selected)return;let p=selected;if(p.lat)map.setView([p.lat,p.lon],17);$('foodemoji').textContent=p.emoji;$('foodtitle').textContent=p.food;$('fooddesc').textContent=p.detail+' In the game, you have arrived at '+p.name+'.';$('foodmodal').style.display='flex';$('sceneLabel').textContent='📍 '+p.name};
-$('closeModal').onclick=()=>$('foodmodal').style.display='none';
-$('eatBtn').onclick=()=>{if(!selected)return;let p=selected;if(!visited.has(p.id)){visited.add(p.id);coins+=p.reward;toast('Yum! +'+p.reward+' coins • '+p.name);if(visited.size===1){coins+=50;toast('First Bite mission complete! +50 bonus coins')}}else{coins+=5;toast('Repeat tasting! +5 coins')}if(visited.size===3&&!window.mission3){window.mission3=true;coins+=100;toast('City Taster mission! +100 bonus coins')}updateStats();renderPlaces();$('foodmodal').style.display='none';};
-$('vehicleBtn').onclick=()=>{vehicle=vehicle==='walk'?'scooter':'walk';$('vehicle').textContent=vehicle==='walk'?'🚶 Walking':'🛵 Scooter';$('vehicleBtn').textContent=vehicle==='walk'?'🛵 Switch to scooter':'🚶 Switch to walking';toast(vehicle==='walk'?'Walking mode':'Scooter mode • faster movement')};
-$('mapBtn').onclick=()=>{if(navigator.geolocation)navigator.geolocation.getCurrentPosition(pos=>{let ll=[pos.coords.latitude,pos.coords.longitude];L.circleMarker(ll,{radius:8,color:'#e05d42'}).addTo(map).bindPopup('Your current location').openPopup();map.setView(ll,16)},()=>toast('Location permission unavailable. Showing Nadiad centre.'));else toast('Location is not supported on this device.')};
-// Lightweight third-person 3D street scene
-let scene,camera,renderer,avatar,world,angle=0,walkTime=0;
-function init3d(){
- const canvas=$('game'),w=canvas.clientWidth,h=canvas.clientHeight;
- renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(w,h,false);renderer.shadowMap.enabled=true;
- scene=new THREE.Scene();scene.fog=new THREE.Fog(0xc6e1d9,18,65);
- camera=new THREE.PerspectiveCamera(55,w/h,.1,100);camera.position.set(0,5,10);
- scene.add(new THREE.HemisphereLight(0xffffff,0x587052,1.5));let sun=new THREE.DirectionalLight(0xfff0d5,1.7);sun.position.set(-5,12,7);sun.castShadow=true;scene.add(sun);
- let ground=new THREE.Mesh(new THREE.PlaneGeometry(100,100),new THREE.MeshStandardMaterial({color:0x66835d}));ground.rotation.x=-Math.PI/2;ground.position.y=-.12;ground.receiveShadow=true;scene.add(ground);
- let road=new THREE.Mesh(new THREE.PlaneGeometry(8,100),new THREE.MeshStandardMaterial({color:0x454b4a}));road.rotation.x=-Math.PI/2;road.position.y=-.08;scene.add(road);
- for(let z=-45;z<50;z+=5){let dash=new THREE.Mesh(new THREE.BoxGeometry(.12,.02,2),new THREE.MeshStandardMaterial({color:0xf4df9d}));dash.position.set(0,-.05,z);scene.add(dash)}
- function building(x,z,c){let g=new THREE.Group();let body=new THREE.Mesh(new THREE.BoxGeometry(5,3.4,4),new THREE.MeshStandardMaterial({color:c}));body.position.y=1.7;body.castShadow=true;g.add(body);let roof=new THREE.Mesh(new THREE.BoxGeometry(5.3,.25,4.3),new THREE.MeshStandardMaterial({color:0x9c6545}));roof.position.y=3.45;g.add(roof);let door=new THREE.Mesh(new THREE.BoxGeometry(.9,1.8,.08),new THREE.MeshStandardMaterial({color:0x49352a}));door.position.set(0,.9,2.05);g.add(door);g.position.set(x,0,z);scene.add(g)}
- for(let z=-40;z<45;z+=11){building(-8,z,0xd7a66e);building(8,z+4,0xd98d6e)}
- // trees
- for(let z=-35;z<45;z+=10){let trunk=new THREE.Mesh(new THREE.CylinderGeometry(.16,.2,1.3),new THREE.MeshStandardMaterial({color:0x765137}));trunk.position.set(-5.5,.65,z);scene.add(trunk);let leaves=new THREE.Mesh(new THREE.SphereGeometry(.9,10,8),new THREE.MeshStandardMaterial({color:0x36764d}));leaves.position.set(-5.5,1.8,z);scene.add(leaves)}
- avatar=new THREE.Group();let body=new THREE.Mesh(new THREE.CapsuleGeometry(.38,.75,4,8),new THREE.MeshStandardMaterial({color:0x247cbb}));body.position.y=1.05;body.castShadow=true;avatar.add(body);let head=new THREE.Mesh(new THREE.SphereGeometry(.28,16,12),new THREE.MeshStandardMaterial({color:0xc98c62}));head.position.y=1.72;avatar.add(head);let hair=new THREE.Mesh(new THREE.SphereGeometry(.29,12,8,0,Math.PI*2,0,Math.PI/2),new THREE.MeshStandardMaterial({color:0x29221e}));hair.position.y=1.84;avatar.add(hair);scene.add(avatar);
- window.addEventListener('resize',()=>{let w=canvas.clientWidth,h=canvas.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false)});
- animate();
-}
-function animate(){requestAnimationFrame(animate);if(!renderer)return;let speed=vehicle==='walk'?.075:.17;let dx=(moving.right?1:0)-(moving.left?1:0),dz=(moving.forward?1:0)-(moving.back?1:0);avatar.position.x+=dx*speed;avatar.position.z-=dz*speed;avatar.position.x=Math.max(-2.8,Math.min(2.8,avatar.position.x));if(dx||dz){avatar.rotation.y=Math.atan2(dx,dz);walkTime+=.13;avatar.position.y=Math.abs(Math.sin(walkTime))*.05}camera.position.lerp(new THREE.Vector3(avatar.position.x,4.3,avatar.position.z+7.5),.08);camera.lookAt(avatar.position.x,1.2,avatar.position.z-1);renderer.render(scene,camera)}
-['left','right','forward','back'].forEach(k=>{let el=$(k),key=k;el.addEventListener('pointerdown',e=>{e.preventDefault();moving[key]=true});['pointerup','pointerleave','pointercancel'].forEach(ev=>el.addEventListener(ev,()=>moving[key]=false))});
-window.addEventListener('keydown',e=>{let k={ArrowLeft:'left',a:'left',ArrowRight:'right',d:'right',ArrowUp:'forward',w:'forward',ArrowDown:'back',s:'back'}[e.key];if(k)moving[k]=true});
-window.addEventListener('keyup',e=>{let k={ArrowLeft:'left',a:'left',ArrowRight:'right',d:'right',ArrowUp:'forward',w:'forward',ArrowDown:'back',s:'back'}[e.key];if(k)moving[k]=false});
-renderPlaces();updateStats();init3d();loadPins();
-if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+const START=[72.8630,22.6910];
+const stops=[
+ {id:'bihari',name:'Bihari Samosa Center',food:'Samosa',emoji:'🥟',query:'Bihari Samosa Center, Nadiad, Gujarat',reward:50},
+ {id:'sukhadia',name:'Sukhadia Garbaddas Bapuji',food:'Chavanu & bhusu',emoji:'🥨',query:'Sukhadia Garbaddas Bapuji, Nadiad, Gujarat',reward:75},
+ {id:'yamuna',name:'Shree Yamuna Farsan Mart',food:'Gujarati farsan',emoji:'🍘',query:'Shree Yamuna Farsan Mart, Nadiad, Gujarat',reward:45},
+ {id:'tulips',name:'Tulips Woodlands Restaurant',food:'Restaurant',emoji:'🍽️',query:'Tulips Woodlands Restaurant, Nadiad, Gujarat',reward:60},
+ {id:'patel',name:'Patel PaniPuri',food:'Pani puri & chaat',emoji:'🥙',query:'Patel PaniPuri, Nadiad, Gujarat',reward:50},
+ {id:'maha',name:'Shree Mahakali Bhajiya Center',food:'Bhajiya',emoji:'🍟',query:'Shree Mahakali Bhajiya Center, Nadiad, Gujarat',reward:50},
+ {id:'dilip',name:'Dilipbhai Gughravada',food:'Jamnagar vada',emoji:'🧆',query:'Dilipbhai Gughravada, Nadiad, Gujarat',reward:55},
+ {id:'dev',name:'Shree Devnarayan Ice Cream',food:'Ice cream',emoji:'🍨',query:'Shree Devnarayan Ice Cream, Nadiad, Gujarat',reward:40}
+];
+let map,player=START.slice(),heading=0,mode='walk',coins=0,visited=new Set(),keys={},last=0,lastMapUpdate=0,selectedMarker=null,threeD=true;
+function toast(s){$('toast').textContent=s;$('toast').style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').style.display='none',2500)}
+function stats(){ $('coins').textContent=coins;$('level').textContent=1+Math.floor(visited.size/3);$('missionTitle').textContent=visited.size?'CITY EXPLORER • '+visited.size+'/8':'FIRST EXPLORATION';$('missionText').textContent=visited.size>=3?'Great work! Keep exploring more Nadiad food spots.':'Find a food stop and visit it to earn coins.'}
+function markerEl(){const el=document.createElement('div');el.style.cssText='font-size:26px;filter:drop-shadow(0 3px 4px #0008)';el.textContent='📍';return el}
+function setPlayer(){if(!map)return;map.jumpTo({center:player,bearing:heading,pitch:threeD?60:25,zoom:16.8});$('coords').textContent=player[1].toFixed(5)+', '+player[0].toFixed(5)}
+function renderStops(){ $('places').innerHTML='';stops.forEach(s=>{const d=document.createElement('div');d.className='place';d.innerHTML='<div class="emoji">'+s.emoji+'</div><div class="info"><b>'+s.name+'</b><small>'+s.food+(visited.has(s.id)?' • ✓ discovered':'')+'</small></div><button>Go</button>';d.querySelector('button').onclick=()=>findStop(s);$('places').appendChild(d)})}
+async function findStop(s){toast('Searching map for '+s.name+'…');try{const u='https://nominatim.openstreetmap.org/search?format=json&limit=1&country=India&q='+encodeURIComponent(s.query);const r=await fetch(u,{headers:{'Accept-Language':'en'}});const data=await r.json();if(!data[0])throw Error('not found');const ll=[+data[0].lon,+data[0].lat];if(selectedMarker)selectedMarker.remove();const popup=new maplibregl.Popup().setHTML('<b>'+s.name+'</b><br>'+s.food+'<br><button id="discoverStop">Discover stop</button>');selectedMarker=new maplibregl.Marker({element:markerEl()}).setLngLat(ll).setPopup(popup).addTo(map);selectedMarker.togglePopup();popup.on('open',()=>{const b=document.getElementById('discoverStop');if(b)b.onclick=()=>discover(s)});map.flyTo({center:ll,zoom:17.5,pitch:60,duration:1400});player=ll.slice();$('drawer').classList.remove('open');toast('Destination found. Explore this area on the map.')}catch(e){toast('Could not find this shop. Try again later.');}}
+function discover(s){if(!visited.has(s.id)){visited.add(s.id);coins+=s.reward;if(visited.size===3)coins+=100;stats();renderStops();toast('Discovered '+s.name+' • coins earned!')}else toast('Already discovered. Keep exploring!')}
+function init(){map=new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/liberty',center:START,zoom:16.3,pitch:60,bearing:20,antialias:true,attributionControl:true});map.addControl(new maplibregl.NavigationControl({showCompass:true,showZoom:false,visualizePitch:true}),'bottom-right');map.on('load',()=>{try{const layers=map.getStyle().layers;let labelLayer=layers.find(l=>l.type==='symbol'&&l.layout&&l.layout['text-field']);map.addLayer({id:'3d-buildings',source:'openmaptiles','source-layer':'building',type:'fill-extrusion',minzoom:14,filter:['!=',['get','hide_3d'],true],paint:{'fill-extrusion-color':['interpolate',['linear'],['get','render_height'],0,'#c8b8a3',20,'#9f9b91',60,'#777f82'],'fill-extrusion-height':['coalesce',['get','render_height'],['get','height'],5],'fill-extrusion-base':['coalesce',['get','render_min_height'],['get','min_height'],0],'fill-extrusion-opacity':.86}},labelLayer?labelLayer.id:undefined)}catch(e){console.warn('3D building layer unavailable',e)}$('loading').style.display='none';setPlayer()});map.on('error',e=>console.warn('Map error',e));}
+function tick(t){if(!last)last=t;const dt=Math.min((t-last)/16.67,2);last=t;let turn=(keys.right?1:0)-(keys.left?1:0);let fwd=(keys.forward?1:0)-(keys.back?1:0);if(turn||fwd){heading+=turn*.045*dt;const speed=(mode==='walk'?.000018:.000043)*dt;const dx=Math.sin(heading)*fwd*speed,dy=Math.cos(heading)*fwd*speed;player[0]+=dx/Math.max(.25,Math.cos(player[1]*Math.PI/180));player[1]+=dy;$('player').classList.add('walking');if(t-lastMapUpdate>55){map.jumpTo({center:player,bearing:heading*180/Math.PI,pitch:threeD?60:25,zoom:16.8});$('coords').textContent=player[1].toFixed(5)+', '+player[0].toFixed(5);lastMapUpdate=t}}else $('player').classList.remove('walking');requestAnimationFrame(tick)}
+document.querySelectorAll('[data-move]').forEach(b=>{const k=b.dataset.move;b.addEventListener('pointerdown',e=>{e.preventDefault();keys[k]=true;b.setPointerCapture(e.pointerId)});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,()=>keys[k]=false))});
+window.addEventListener('keydown',e=>{const k={ArrowUp:'forward',w:'forward',ArrowDown:'back',s:'back',ArrowLeft:'left',a:'left',ArrowRight:'right',d:'right'}[e.key];if(k){keys[k]=true;e.preventDefault()}});window.addEventListener('keyup',e=>{const k={ArrowUp:'forward',w:'forward',ArrowDown:'back',s:'back',ArrowLeft:'left',a:'left',ArrowRight:'right',d:'right'}[e.key];if(k)keys[k]=false});
+$('vehicleBtn').onclick=()=>{mode=mode==='walk'?'scooter':'walk';$('mode').textContent=mode==='walk'?'🚶 Walking':'🛵 Scooter mode';$('vehicleBtn').textContent=mode==='walk'?'🛵 Scooter':'🚶 Walk';$('player').classList.toggle('scooter',mode==='scooter');toast(mode==='walk'?'Walking mode':'Scooter mode • faster travel')};
+$('placesBtn').onclick=()=>{$('drawer').classList.add('open')};$('closeDrawer').onclick=()=>$('drawer').classList.remove('open');
+$('tiltBtn').onclick=()=>{threeD=!threeD;map.easeTo({pitch:threeD?60:25,duration:500});$('tiltBtn').textContent=threeD?'🏙️ 3D view':'🗺️ Flat view'};
+$('locateBtn').onclick=()=>{if(!navigator.geolocation){toast('Location is not available on this device');return}navigator.geolocation.getCurrentPosition(p=>{player=[p.coords.longitude,p.coords.latitude];map.flyTo({center:player,zoom:17,pitch:60});toast('Showing your current location')},()=>toast('Please allow location access in Chrome'),{enableHighAccuracy:true,timeout:10000})};
+renderStops();stats();init();requestAnimationFrame(tick);
+})();
 </script>
-</body></html>
+</body>
+</html>
