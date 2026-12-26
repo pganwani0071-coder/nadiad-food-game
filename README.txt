@@ -1,7 +1,8 @@
-# Nadiad Open World — City Explorer (prototype)
+# Nadiad Open World — Nadiad City Explorer
 
 ## What is included
-- Full-screen MapLibre city map centered on Nadiad, Gujarat.
+- Cinematic third-person-style city view centered on Nadiad, Gujarat, with a close tilted follow camera and lower-screen player framing.
+- GTA-inspired HUD styling, touch controls, city exploration missions and a scooter travel mode.
 - OpenFreeMap Liberty style with 3D building extrusions where the style's building source data is available.
 - Third-person follow camera with a textured, animated 3D human character loaded as a GLB model (with a procedural 3D fallback if the model host is unavailable).
 - A procedural 3D scooter with wheels, bodywork, seat, mirrors and headlamp.
@@ -41,7 +42,7 @@ This project is a static web app. Publish the repository root through GitHub Pag
 - Food businesses are candidate destinations from public listings. Confirm names, exact locations, operating status and permission with each business before a public commercial launch.
 
 ## Important scope and limitations
-This is an open-world-style city exploration prototype, not a photorealistic GTA-scale game. The map uses real Nadiad geography and 3D building shapes where map data exists. The player now uses a rigged, textured sample 3D human with its available animation; the scooter is a procedural 3D vehicle. Scooter mode is still faster route movement, not a full vehicle physics simulation. Route movement follows returned road geometry, but free-roam movement is not yet constrained to roads. Ambient traffic and a walking marker are simple simulated route animations, not real traffic or intelligent pedestrian AI. There is no full vehicle physics, collision system, interiors, multiplayer, or complete 3D landmark reconstruction. External model and map services require internet access.
+This is a GTA-inspired, browser-based open-world city explorer, not a photorealistic GTA-scale game. The main view uses real map geometry and a separate rendered player scene; the character is not yet physically integrated into the map's 3D buildings. The map uses real Nadiad geography and 3D building shapes where map data exists. The player now uses a rigged, textured sample 3D human with its available animation; the scooter is a procedural 3D vehicle. Scooter mode is still faster route movement, not a full vehicle physics simulation. Route movement follows returned road geometry, but free-roam movement is not yet constrained to roads. Ambient traffic and a walking marker are simple simulated route animations, not real traffic or intelligent pedestrian AI. There is no full vehicle physics, collision system, interiors, multiplayer, or complete 3D landmark reconstruction. External model and map services require internet access.
 
 ## Next production milestones
 1. Replace the sample character with a locally hosted, commercially cleared Indian city-explorer avatar and add richer walk/idle/ride animations.
