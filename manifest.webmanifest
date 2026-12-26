@@ -1,0 +1,10 @@
+{
+  "name": "Nadiad Food Explorer",
+  "short_name": "Food Explorer",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#101b18",
+  "theme_color": "#172b25",
+  "description": "Explore Nadiad, visit local food stops and collect tasting rewards.",
+  "icons": []
+}
