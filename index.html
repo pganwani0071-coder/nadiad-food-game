@@ -71,7 +71,7 @@ button.active{outline:2px solid var(--mint)}
   <button class="up" data-move="forward">▲</button><button class="left" data-move="left">◀</button><button class="down" data-move="back">▼</button><button class="right" data-move="right">▶</button>
  </div>
 </div>
-<div class="drawer" id="drawer"><h2>🍲 Nadiad food discoveries</h2><p>Select a destination to search for it on the real city map. Shop pins should be verified before public launch.</p><div id="places"></div><button id="closeDrawer" style="width:100%">Close</button></div>
+<div class="drawer" id="drawer"><h2>🍲 Nadiad city discoveries</h2><p>Choose a food stop, landmark or market. The game finds a real road route; place names and exact pins should be checked before public launch.</p><div id="places"></div><button id="closeDrawer" style="width:100%">Close</button></div>
 <div class="toast" id="toast"></div>
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script type="module">
@@ -105,7 +105,14 @@ const stops=[
  {id:'patel',name:'Patel PaniPuri',food:'Pani puri & chaat',emoji:'🥙',query:'Patel PaniPuri, Nadiad, Gujarat',reward:50},
  {id:'maha',name:'Shree Mahakali Bhajiya Center',food:'Bhajiya',emoji:'🍟',query:'Shree Mahakali Bhajiya Center, Nadiad, Gujarat',reward:50},
  {id:'dilip',name:'Dilipbhai Gughravada',food:'Jamnagar vada',emoji:'🧆',query:'Dilipbhai Gughravada, Nadiad, Gujarat',reward:55},
- {id:'dev',name:'Shree Devnarayan Ice Cream',food:'Ice cream',emoji:'🍨',query:'Shree Devnarayan Ice Cream, Nadiad, Gujarat',reward:40}
+ {id:'dev',name:'Shree Devnarayan Ice Cream',food:'Ice cream',emoji:'🍨',query:'Shree Devnarayan Ice Cream, Nadiad, Gujarat',reward:40},
+ {id:'santram',name:'Santram Mandir',food:'Temple landmark',emoji:'🛕',query:'Santram Mandir, Nadiad, Gujarat',reward:80},
+ {id:'station',name:'Nadiad Railway Station',food:'City landmark',emoji:'🚉',query:'Nadiad Railway Station, Nadiad, Gujarat',reward:70},
+ {id:'manek',name:'Manek Chowk',food:'Market square',emoji:'🏙️',query:'Manek Chowk, Nadiad, Gujarat',reward:60},
+ {id:'amdavadi',name:'Amdavadi Bazaar',food:'Shopping street',emoji:'🛍️',query:'Amdavadi Bazaar, Nadiad, Gujarat',reward:60},
+ {id:'piplag',name:'Piplag Chokdi',food:'City junction',emoji:'🚦',query:'Piplag Chokdi, Nadiad, Gujarat',reward:60},
+ {id:'college',name:'College Road',food:'City street',emoji:'🏫',query:'College Road, Nadiad, Gujarat',reward:60},
+ {id:'vegetable',name:'Nadiad Vegetable Market',food:'Local market',emoji:'🥬',query:'Vegetable Market, Nadiad, Gujarat',reward:70}
 ];
 let saved={};try{saved=JSON.parse(localStorage.getItem('nadiad-save-v3')||'{}')}catch(e){}
 let map,player=Array.isArray(saved.player)&&saved.player.length===2?saved.player:START.slice(),heading=0,mode='walk',coins=Number(saved.coins)||0,visited=new Set(saved.visited||[]),keys={},last=0,lastMapUpdate=0,selectedMarker=null,threeD=true,routeCoords=[],routeCum=[],routeMeters=0,routeProgress=0,routeStop=null,totalDistance=Number(saved.totalDistance)||0,lastSave=0;
